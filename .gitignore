@@ -1,0 +1,23 @@
+# Local handoff notes and agent settings
+/PROJECT.md
+/AGENTS.md
+/.agents/
+/.codex/
+/.claude/
+
+# Local configuration and Python tools
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Private evaluation outputs and model weights
+/artifacts/
+/checkpoints/
+/runs/
+*.safetensors
