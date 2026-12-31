@@ -41,20 +41,27 @@ We cannot rule out similar tasks in pretraining.
 
 ## What we want to learn
 
-Suppose the student gets each step right separately but labels the shipment `SEND-3`.
-The label uses the box count (3) instead of the total units (27).
+### Can distilled language models learn to compose skills from their own failures?
 
-You could teach the student the correct label, `HOLD-27`.
-Would it learn more if you also showed the calculation, `3 boxes × 9 units = 27 units`?
+*Data-efficient skill composition through targeted practice and verified intermediate steps.*
+
+Suppose the student gets each step right separately but labels the shipment `SEND-3`.
+The label shows the box count (3) instead of the total units (27).
+
+If this mistake keeps happening, you could give the student more practice turning box counts into totals.
+You could show how `3 boxes × 9 units = 27 units` leads to `HOLD-27`.
+
+> Where does the student struggle to connect skills it learned separately?
+> Can targeted practice help it solve unfamiliar combinations with less training compute?
 
 | Stage | Question | How we test it |
 | --- | --- | --- |
 | 1. Measure | How often does the student get the parts right but the whole task wrong? | Give all six models the same seven questions per case. |
-| 2. Teach | Do the steps help on new combinations? | Compare two-step and three-step practice, with and without the intermediate results. Test combinations we leave out of training. |
-| 3. Choose practice | Can the student's mistakes guide the next lesson? | Give each method the same budget. Compare random examples, a wider mix, and examples that target repeated mistakes. |
+| 2. Teach | Does showing the steps help? | Compare two-step and three-step practice with and without verified intermediate results. Test combinations we leave out of training. |
+| 3. Choose practice | Which examples help most at the same cost? | Compare random examples, a wider mix, and examples that target repeated mistakes. |
 
-We can also test whether the student learns from its own solutions after we check every step.
-The goal is to improve accuracy on new combinations at the lowest cost while preserving each skill.
+We can also test whether the student learns from its own solutions after we verify each step.
+In every comparison, we check whether the student keeps its individual skills.
 
 Only Stage 1 is active. We have no live model results yet.
 The [research plan](https://github.com/adhithyasash1/tiny-mopd/issues/7) lists the six Stage 1 tasks and the decisions that follow.
