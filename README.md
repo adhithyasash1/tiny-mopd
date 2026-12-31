@@ -42,25 +42,26 @@ We cannot rule out similar tasks in pretraining.
 
 ## What we want to learn
 
-### Does the student start ahead, learn faster, or both?
+### Does specialist distillation make language models better learners of skill composition?
 
-Imagine both models practice the same shipping problems.
-If the student starts ahead and both improve equally, the student still finishes ahead.
-To see which model learns more from practice, compare how much each improves from its own starting score.
+> Given the same compositional training data and compute budget, does the distilled student learn to solve unfamiliar combinations more efficiently than its original base model?
 
-> Given the same examples and training budget, which model improves more on combinations we leave out of training?
+The student might score higher because it starts ahead. We measure how much each model improves from its own starting score.
+We also track how many examples each model needs to reach the same accuracy.
 
-| Stage | Question | How we test it |
-| --- | --- | --- |
-| 1. Measure | What can each model already do? | Test the base model, three teachers, and two students on the same cases before additional training. |
-| 2. Compare | Which model needs fewer examples to reach the same accuracy? | Give the base model and the standard MOPD student identical practice. Check progress after different amounts of practice. |
-| 3. Choose practice | Can we get better results for the same cost? | Compare random examples, a wider mix, and practice that targets repeated mistakes for both models. |
+We then ask whether two teaching methods improve that efficiency.
 
-In Stage 2, we also test whether showing the calculation (`3 × 9 = 27`) helps more than giving only `HOLD-27`.
-We check whether each model keeps its individual skills.
+- Verified intermediate supervision gives the model a checked calculation (`3 × 9 = 27`) alongside the final answer (`HOLD-27`).
+- Failure-driven training uses recurring mistakes to choose the next examples. If the model confuses boxes with units, it practices converting box counts into totals.
 
-We compare the extra cost of teaching existing models.
-To compare costs from scratch, we would also need the cost of training the teachers and distilling the student.
+| Stage | What we compare |
+| --- | --- |
+| 1. Measure | Test the base model, three teachers, and two students on the same cases before extra training. |
+| 2. Compare | Give the base model and the standard MOPD student identical practice. Test both with and without verified intermediate results. |
+| 3. Choose practice | Compare random, varied, and failure-driven practice for both models at the same cost. |
+
+We test combinations we leave out of training and check whether each model keeps its individual skills.
+We measure the extra cost of training existing models. A comparison from scratch would also include teacher training and distillation.
 
 Only Stage 1 is active. We have no live model results yet.
 The [research plan](https://github.com/adhithyasash1/tiny-mopd/issues/7) lists the six Stage 1 tasks and the decisions that follow.
