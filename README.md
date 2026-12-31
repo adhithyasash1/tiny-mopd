@@ -41,19 +41,23 @@ We cannot rule out similar tasks in pretraining.
 
 ## What we want to learn
 
-Why not train on the full task? That could improve shipping labels without telling us whether the student can handle new combinations.
-With three skills, we can teach pairs and reserve the full task for evaluation.
+Suppose the student gets each step right separately but labels the shipment `SEND-3`.
+The label uses the box count (3) instead of the total units (27).
+
+You could teach the student the correct label, `HOLD-27`.
+Would it learn more if you also showed the calculation, `3 boxes × 9 units = 27 units`?
 
 | Stage | Question | How we test it |
 | --- | --- | --- |
-| 1. Measure | Which cases does the student solve or miss compared with the base model? | Test all six models on the same seven questions per case. |
-| 2. Test transfer | Does practice on pairs improve three-step answers? | Compare individual practice with paired practice. Keep all three-step examples out of both training sets. |
-| 3. Test variety | How should you spend a fixed budget? | Compare repeating a few pairs with practicing a wider range of pairs at the same cost. |
+| 1. Measure | How often does the student get the parts right but the whole task wrong? | Give all six models the same seven questions per case. |
+| 2. Teach | Do the steps help on new combinations? | Compare two-step and three-step practice, with and without the intermediate results. Test combinations we leave out of training. |
+| 3. Choose practice | Can the student's mistakes guide the next lesson? | Give each method the same budget. Compare random examples, a wider mix, and examples that target repeated mistakes. |
 
-The goal is to find the lowest-cost training approach that improves three-step accuracy while preserving individual skills.
+We can also test whether the student learns from its own solutions after we check every step.
+The goal is to improve accuracy on new combinations at the lowest cost while preserving each skill.
 
 Only Stage 1 is active. We have no live model results yet.
-The [research plan](https://github.com/adhithyasash1/tiny-mopd/issues/7) lists the six Stage 1 tasks and the decisions that depend on their results.
+The [research plan](https://github.com/adhithyasash1/tiny-mopd/issues/7) lists the six Stage 1 tasks and the decisions that follow.
 
 <details>
 <summary>How to read the Stage 1 results</summary>
