@@ -1,9 +1,10 @@
 # Tiny-MOPD
 
-Can a model use three skills together when it learns them separately?
+Can a model that learns from specialists combine skills with less practice?
 
-Separate scores for code, math, and instruction following can hide mistakes on tasks that require all three.
-Tiny-MOPD measures how often that happens and asks which training examples are worth paying for.
+You can train the base model directly on tasks that combine code, math, and instruction following.
+Or you can start with a student that has already learned from three specialists.
+Tiny-MOPD compares how much practice each model needs to solve new combinations.
 
 ## Try one example
 
@@ -41,27 +42,25 @@ We cannot rule out similar tasks in pretraining.
 
 ## What we want to learn
 
-### Can distilled language models learn to compose skills from their own failures?
+### Does the student start ahead, learn faster, or both?
 
-*Data-efficient skill composition through targeted practice and verified intermediate steps.*
+Imagine both models practice the same shipping problems.
+If the student starts ahead and both improve equally, the student still finishes ahead.
+To see which model learns more from practice, compare how much each improves from its own starting score.
 
-Suppose the student gets each step right separately but labels the shipment `SEND-3`.
-The label shows the box count (3) instead of the total units (27).
-
-If this mistake keeps happening, you could give the student more practice turning box counts into totals.
-You could show how `3 boxes × 9 units = 27 units` leads to `HOLD-27`.
-
-> Where does the student struggle to connect skills it learned separately?
-> Can targeted practice help it solve unfamiliar combinations with less training compute?
+> Given the same examples and training budget, which model improves more on combinations we leave out of training?
 
 | Stage | Question | How we test it |
 | --- | --- | --- |
-| 1. Measure | How often does the student get the parts right but the whole task wrong? | Give all six models the same seven questions per case. |
-| 2. Teach | Does showing the steps help? | Compare two-step and three-step practice with and without verified intermediate results. Test combinations we leave out of training. |
-| 3. Choose practice | Which examples help most at the same cost? | Compare random examples, a wider mix, and examples that target repeated mistakes. |
+| 1. Measure | What can each model already do? | Test the base model, three teachers, and two students on the same cases before additional training. |
+| 2. Compare | Which model needs fewer examples to reach the same accuracy? | Give the base model and the standard MOPD student identical practice. Check progress after different amounts of practice. |
+| 3. Choose practice | Can we get better results for the same cost? | Compare random examples, a wider mix, and practice that targets repeated mistakes for both models. |
 
-We can also test whether the student learns from its own solutions after we verify each step.
-In every comparison, we check whether the student keeps its individual skills.
+In Stage 2, we also test whether showing the calculation (`3 × 9 = 27`) helps more than giving only `HOLD-27`.
+We check whether each model keeps its individual skills.
+
+We compare the extra cost of teaching existing models.
+To compare costs from scratch, we would also need the cost of training the teachers and distilling the student.
 
 Only Stage 1 is active. We have no live model results yet.
 The [research plan](https://github.com/adhithyasash1/tiny-mopd/issues/7) lists the six Stage 1 tasks and the decisions that follow.
